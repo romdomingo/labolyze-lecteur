@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self';style-src 'unsafe-inline';img-src 'self' blob:;media-src blob:;connect-src 'self';base-uri 'none';form-action 'none'">
+<meta name="robots" content="noindex"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Labolyze">
+<title>Labolyze, lecteur d'étiquettes</title><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icone-180.png"><link rel="icon" href="icone-192.png">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#EDF6F4,#0F2125);--c:light-dark(#FDFFFE,#152D33);--tx:light-dark(#12343B,#DFECEB);--d:light-dark(#426166,#A4BEBF);--p:light-dark(#1F6F78,#F29A45);--s:light-dark(#FFFFFF,#1F1002);--cc:light-dark(#1C6670,#93D2D0);--b:light-dark(#BDD8D4,#2D4A50)}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.5 -apple-system,system-ui,sans-serif;min-height:100dvh}
+main{max-width:480px;margin:auto;padding:max(18px,env(safe-area-inset-top)) 18px calc(24px + env(safe-area-inset-bottom));display:grid;gap:14px}
+header{display:flex;align-items:center;gap:12px}header img{width:44px;border-radius:10px}h1{font-size:21px;margin:0;line-height:1.2}header p,.m{margin:0;color:var(--d);font-size:15px}
+button,.bt{display:block;width:100%;min-height:52px;font-family:inherit;font-size:17px;font-weight:600;line-height:1.3;border:1px solid var(--b);border-radius:12px;background:var(--c);color:var(--tx);padding:13px;text-align:center;cursor:pointer}.p{background:var(--p);color:var(--s);border-color:var(--p)}
+.bt input{position:absolute;opacity:0;width:1px;height:1px}.bt:focus-within,button:focus-visible{outline:3px solid var(--cc);outline-offset:2px}
+#cam{position:relative;border-radius:12px;overflow:hidden;background:#000;aspect-ratio:1}video{width:100%;height:100%;object-fit:cover;display:block}#cam::after{content:'';position:absolute;inset:16%;border:3px solid #E9801A;border-radius:14px}
+#fiche{background:var(--c);padding:0 24px 22px;border:1px solid var(--b);border-radius:14px;overflow:hidden}
+#fiche h2{font:700 27px/1.2 ui-monospace,Menlo,monospace;color:#fff;background:light-dark(#3A7F86,#24525A);border-bottom:2px solid light-dark(#E9801A,#F29A45);margin:0 -24px 14px;padding:14px 24px;overflow-wrap:anywhere}#fiche p{margin:6px 0 0;font-weight:600;font-size:19px;overflow-wrap:anywhere;white-space:pre-line}dl{display:grid;grid-template-columns:auto 1fr;gap:8px 18px;margin:16px 0 0;padding-top:14px;border-top:1px solid var(--b)}dt{color:var(--d)}dd{margin:0;overflow-wrap:anywhere}
+#msg{background:light-dark(#FFE6CC,#3D2812);color:light-dark(#6B3705,#FBDDBD);padding:12px 14px;border-radius:12px;margin:0}
+</style></head><body><main>
+<header><img src="icone-192.png" alt=""><div><h1>Labolyze</h1><p>Lecteur d'étiquettes</p></div></header>
+<p id="msg" role="status" hidden></p><article id="fiche" hidden></article><div id="cam" hidden><video id="v" playsinline muted></video></div>
+<button id="scan" class="p">Scanner une étiquette</button><button id="stop" hidden>Arrêter</button>
+<label class="bt">Lire une photo<input id="photo" type="file" accept="image/*"></label>
+<p class="m" id="etat">Préparation du mode sans internet…</p><p class="m" id="aide"></p>
+</main><script src="jsQR.js"></script><script src="lecteur.js"></script></body></html>
